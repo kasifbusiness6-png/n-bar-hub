@@ -14,16 +14,410 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      customers: {
+        Row: {
+          archived: boolean
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          phone: string | null
+        }
+        Insert: {
+          archived?: boolean
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          phone?: string | null
+        }
+        Update: {
+          archived?: boolean
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          phone?: string | null
+        }
+        Relationships: []
+      }
+      debt_ledger: {
+        Row: {
+          amount: number
+          created_at: string
+          customer_id: string
+          debt_date: string
+          full_name_snapshot: string
+          id: string
+          product_id: string
+          quantity: number
+          settled: boolean
+          settled_at: string | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          customer_id: string
+          debt_date?: string
+          full_name_snapshot: string
+          id?: string
+          product_id: string
+          quantity: number
+          settled?: boolean
+          settled_at?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          customer_id?: string
+          debt_date?: string
+          full_name_snapshot?: string
+          id?: string
+          product_id?: string
+          quantity?: number
+          settled?: boolean
+          settled_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "debt_ledger_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "debt_ledger_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "master_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "debt_ledger_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "public_menu"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      master_products: {
+        Row: {
+          allow_half_bottle: boolean
+          archived: boolean
+          bottles_per_crate: number
+          buying_price: number
+          comes_in_crates: boolean
+          created_at: string
+          created_by: string | null
+          id: string
+          low_stock_warning: number
+          name: string
+          returnable_empties: boolean
+          selling_price: number
+          updated_at: string
+        }
+        Insert: {
+          allow_half_bottle?: boolean
+          archived?: boolean
+          bottles_per_crate?: number
+          buying_price?: number
+          comes_in_crates?: boolean
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          low_stock_warning?: number
+          name: string
+          returnable_empties?: boolean
+          selling_price?: number
+          updated_at?: string
+        }
+        Update: {
+          allow_half_bottle?: boolean
+          archived?: boolean
+          bottles_per_crate?: number
+          buying_price?: number
+          comes_in_crates?: boolean
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          low_stock_warning?: number
+          name?: string
+          returnable_empties?: boolean
+          selling_price?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      morning_counts: {
+        Row: {
+          count: number
+          count_date: string
+          created_at: string
+          full_name_snapshot: string
+          id: string
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          count: number
+          count_date?: string
+          created_at?: string
+          full_name_snapshot: string
+          id?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          count?: number
+          count_date?: string
+          created_at?: string
+          full_name_snapshot?: string
+          id?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "morning_counts_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "master_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "morning_counts_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "public_menu"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      petty_cash: {
+        Row: {
+          amount: number
+          cash_date: string
+          created_at: string
+          description: string
+          full_name_snapshot: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          cash_date?: string
+          created_at?: string
+          description: string
+          full_name_snapshot: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          cash_date?: string
+          created_at?: string
+          description?: string
+          full_name_snapshot?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          archived_at: string | null
+          created_at: string
+          full_name: string
+          id: string
+          phone: string | null
+          status: Database["public"]["Enums"]["user_status"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          archived_at?: string | null
+          created_at?: string
+          full_name: string
+          id?: string
+          phone?: string | null
+          status?: Database["public"]["Enums"]["user_status"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          archived_at?: string | null
+          created_at?: string
+          full_name?: string
+          id?: string
+          phone?: string | null
+          status?: Database["public"]["Enums"]["user_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      stock_intake: {
+        Row: {
+          created_at: string
+          full_name_snapshot: string
+          id: string
+          intake_date: string
+          note: string | null
+          product_id: string
+          quantity: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          full_name_snapshot: string
+          id?: string
+          intake_date?: string
+          note?: string | null
+          product_id: string
+          quantity: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          full_name_snapshot?: string
+          id?: string
+          intake_date?: string
+          note?: string | null
+          product_id?: string
+          quantity?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_intake_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "master_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_intake_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "public_menu"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_overrides: {
+        Row: {
+          adjustment: number
+          created_at: string
+          full_name_snapshot: string
+          id: string
+          justification: string
+          override_date: string
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          adjustment: number
+          created_at?: string
+          full_name_snapshot: string
+          id?: string
+          justification: string
+          override_date?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          adjustment?: number
+          created_at?: string
+          full_name_snapshot?: string
+          id?: string
+          justification?: string
+          override_date?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_overrides_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "master_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_overrides_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "public_menu"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          assigned_by: string | null
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          assigned_by?: string | null
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          assigned_by?: string | null
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      public_menu: {
+        Row: {
+          id: string | null
+          name: string | null
+          selling_price: number | null
+        }
+        Insert: {
+          id?: string | null
+          name?: string | null
+          selling_price?: number | null
+        }
+        Update: {
+          id?: string | null
+          name?: string | null
+          selling_price?: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
-      [_ in never]: never
+      get_full_name: { Args: { _user_id: string }; Returns: string }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_active_staff: { Args: { _user_id: string }; Returns: boolean }
+      is_active_user: { Args: { _user_id: string }; Returns: boolean }
+      is_owner_or_boss: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "owner" | "boss" | "worker"
+      user_status: "pending" | "active" | "archived"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +544,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["owner", "boss", "worker"],
+      user_status: ["pending", "active", "archived"],
+    },
   },
 } as const
