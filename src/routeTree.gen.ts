@@ -9,38 +9,242 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as StaffEntryWorkerRouteImport } from './routes/staff-entry-worker'
+import { Route as MenuRouteImport } from './routes/menu'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as AdminEntryBossRouteImport } from './routes/admin-entry-boss'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppUsersRouteImport } from './routes/app.users'
+import { Route as AppSalesReportRouteImport } from './routes/app.sales-report'
+import { Route as AppProductsRouteImport } from './routes/app.products'
+import { Route as AppPettyCashRouteImport } from './routes/app.petty-cash'
+import { Route as AppOverridesRouteImport } from './routes/app.overrides'
+import { Route as AppMorningCountRouteImport } from './routes/app.morning-count'
+import { Route as AppIntakeRouteImport } from './routes/app.intake'
+import { Route as AppDebtRouteImport } from './routes/app.debt'
+import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
+import { Route as AppCustomersRouteImport } from './routes/app.customers'
 
+const StaffEntryWorkerRoute = StaffEntryWorkerRouteImport.update({
+  id: '/staff-entry-worker',
+  path: '/staff-entry-worker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuRoute = MenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminEntryBossRoute = AdminEntryBossRouteImport.update({
+  id: '/admin-entry-boss',
+  path: '/admin-entry-boss',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppUsersRoute = AppUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSalesReportRoute = AppSalesReportRouteImport.update({
+  id: '/sales-report',
+  path: '/sales-report',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProductsRoute = AppProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPettyCashRoute = AppPettyCashRouteImport.update({
+  id: '/petty-cash',
+  path: '/petty-cash',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOverridesRoute = AppOverridesRouteImport.update({
+  id: '/overrides',
+  path: '/overrides',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMorningCountRoute = AppMorningCountRouteImport.update({
+  id: '/morning-count',
+  path: '/morning-count',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIntakeRoute = AppIntakeRouteImport.update({
+  id: '/intake',
+  path: '/intake',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDebtRoute = AppDebtRouteImport.update({
+  id: '/debt',
+  path: '/debt',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCustomersRoute = AppCustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin-entry-boss': typeof AdminEntryBossRoute
+  '/app': typeof AppRouteWithChildren
+  '/menu': typeof MenuRoute
+  '/staff-entry-worker': typeof StaffEntryWorkerRoute
+  '/app/customers': typeof AppCustomersRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/debt': typeof AppDebtRoute
+  '/app/intake': typeof AppIntakeRoute
+  '/app/morning-count': typeof AppMorningCountRoute
+  '/app/overrides': typeof AppOverridesRoute
+  '/app/petty-cash': typeof AppPettyCashRoute
+  '/app/products': typeof AppProductsRoute
+  '/app/sales-report': typeof AppSalesReportRoute
+  '/app/users': typeof AppUsersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin-entry-boss': typeof AdminEntryBossRoute
+  '/app': typeof AppRouteWithChildren
+  '/menu': typeof MenuRoute
+  '/staff-entry-worker': typeof StaffEntryWorkerRoute
+  '/app/customers': typeof AppCustomersRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/debt': typeof AppDebtRoute
+  '/app/intake': typeof AppIntakeRoute
+  '/app/morning-count': typeof AppMorningCountRoute
+  '/app/overrides': typeof AppOverridesRoute
+  '/app/petty-cash': typeof AppPettyCashRoute
+  '/app/products': typeof AppProductsRoute
+  '/app/sales-report': typeof AppSalesReportRoute
+  '/app/users': typeof AppUsersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin-entry-boss': typeof AdminEntryBossRoute
+  '/app': typeof AppRouteWithChildren
+  '/menu': typeof MenuRoute
+  '/staff-entry-worker': typeof StaffEntryWorkerRoute
+  '/app/customers': typeof AppCustomersRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/debt': typeof AppDebtRoute
+  '/app/intake': typeof AppIntakeRoute
+  '/app/morning-count': typeof AppMorningCountRoute
+  '/app/overrides': typeof AppOverridesRoute
+  '/app/petty-cash': typeof AppPettyCashRoute
+  '/app/products': typeof AppProductsRoute
+  '/app/sales-report': typeof AppSalesReportRoute
+  '/app/users': typeof AppUsersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin-entry-boss'
+    | '/app'
+    | '/menu'
+    | '/staff-entry-worker'
+    | '/app/customers'
+    | '/app/dashboard'
+    | '/app/debt'
+    | '/app/intake'
+    | '/app/morning-count'
+    | '/app/overrides'
+    | '/app/petty-cash'
+    | '/app/products'
+    | '/app/sales-report'
+    | '/app/users'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin-entry-boss'
+    | '/app'
+    | '/menu'
+    | '/staff-entry-worker'
+    | '/app/customers'
+    | '/app/dashboard'
+    | '/app/debt'
+    | '/app/intake'
+    | '/app/morning-count'
+    | '/app/overrides'
+    | '/app/petty-cash'
+    | '/app/products'
+    | '/app/sales-report'
+    | '/app/users'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin-entry-boss'
+    | '/app'
+    | '/menu'
+    | '/staff-entry-worker'
+    | '/app/customers'
+    | '/app/dashboard'
+    | '/app/debt'
+    | '/app/intake'
+    | '/app/morning-count'
+    | '/app/overrides'
+    | '/app/petty-cash'
+    | '/app/products'
+    | '/app/sales-report'
+    | '/app/users'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminEntryBossRoute: typeof AdminEntryBossRoute
+  AppRoute: typeof AppRouteWithChildren
+  MenuRoute: typeof MenuRoute
+  StaffEntryWorkerRoute: typeof StaffEntryWorkerRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/staff-entry-worker': {
+      id: '/staff-entry-worker'
+      path: '/staff-entry-worker'
+      fullPath: '/staff-entry-worker'
+      preLoaderRoute: typeof StaffEntryWorkerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu': {
+      id: '/menu'
+      path: '/menu'
+      fullPath: '/menu'
+      preLoaderRoute: typeof MenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-entry-boss': {
+      id: '/admin-entry-boss'
+      path: '/admin-entry-boss'
+      fullPath: '/admin-entry-boss'
+      preLoaderRoute: typeof AdminEntryBossRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +252,114 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/users': {
+      id: '/app/users'
+      path: '/users'
+      fullPath: '/app/users'
+      preLoaderRoute: typeof AppUsersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/sales-report': {
+      id: '/app/sales-report'
+      path: '/sales-report'
+      fullPath: '/app/sales-report'
+      preLoaderRoute: typeof AppSalesReportRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/products': {
+      id: '/app/products'
+      path: '/products'
+      fullPath: '/app/products'
+      preLoaderRoute: typeof AppProductsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/petty-cash': {
+      id: '/app/petty-cash'
+      path: '/petty-cash'
+      fullPath: '/app/petty-cash'
+      preLoaderRoute: typeof AppPettyCashRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/overrides': {
+      id: '/app/overrides'
+      path: '/overrides'
+      fullPath: '/app/overrides'
+      preLoaderRoute: typeof AppOverridesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/morning-count': {
+      id: '/app/morning-count'
+      path: '/morning-count'
+      fullPath: '/app/morning-count'
+      preLoaderRoute: typeof AppMorningCountRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/intake': {
+      id: '/app/intake'
+      path: '/intake'
+      fullPath: '/app/intake'
+      preLoaderRoute: typeof AppIntakeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/debt': {
+      id: '/app/debt'
+      path: '/debt'
+      fullPath: '/app/debt'
+      preLoaderRoute: typeof AppDebtRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/dashboard': {
+      id: '/app/dashboard'
+      path: '/dashboard'
+      fullPath: '/app/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/customers': {
+      id: '/app/customers'
+      path: '/customers'
+      fullPath: '/app/customers'
+      preLoaderRoute: typeof AppCustomersRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppCustomersRoute: typeof AppCustomersRoute
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppDebtRoute: typeof AppDebtRoute
+  AppIntakeRoute: typeof AppIntakeRoute
+  AppMorningCountRoute: typeof AppMorningCountRoute
+  AppOverridesRoute: typeof AppOverridesRoute
+  AppPettyCashRoute: typeof AppPettyCashRoute
+  AppProductsRoute: typeof AppProductsRoute
+  AppSalesReportRoute: typeof AppSalesReportRoute
+  AppUsersRoute: typeof AppUsersRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppCustomersRoute: AppCustomersRoute,
+  AppDashboardRoute: AppDashboardRoute,
+  AppDebtRoute: AppDebtRoute,
+  AppIntakeRoute: AppIntakeRoute,
+  AppMorningCountRoute: AppMorningCountRoute,
+  AppOverridesRoute: AppOverridesRoute,
+  AppPettyCashRoute: AppPettyCashRoute,
+  AppProductsRoute: AppProductsRoute,
+  AppSalesReportRoute: AppSalesReportRoute,
+  AppUsersRoute: AppUsersRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminEntryBossRoute: AdminEntryBossRoute,
+  AppRoute: AppRouteWithChildren,
+  MenuRoute: MenuRoute,
+  StaffEntryWorkerRoute: StaffEntryWorkerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
