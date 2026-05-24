@@ -9,8 +9,32 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as StaffEntryWorkerRouteImport } from './routes/staff-entry-worker'
+import { Route as MenuRouteImport } from './routes/menu'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as AdminEntryBossRouteImport } from './routes/admin-entry-boss'
 import { Route as IndexRouteImport } from './routes/index'
 
+const StaffEntryWorkerRoute = StaffEntryWorkerRouteImport.update({
+  id: '/staff-entry-worker',
+  path: '/staff-entry-worker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuRoute = MenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminEntryBossRoute = AdminEntryBossRouteImport.update({
+  id: '/admin-entry-boss',
+  path: '/admin-entry-boss',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +43,83 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin-entry-boss': typeof AdminEntryBossRoute
+  '/app': typeof AppRoute
+  '/menu': typeof MenuRoute
+  '/staff-entry-worker': typeof StaffEntryWorkerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin-entry-boss': typeof AdminEntryBossRoute
+  '/app': typeof AppRoute
+  '/menu': typeof MenuRoute
+  '/staff-entry-worker': typeof StaffEntryWorkerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin-entry-boss': typeof AdminEntryBossRoute
+  '/app': typeof AppRoute
+  '/menu': typeof MenuRoute
+  '/staff-entry-worker': typeof StaffEntryWorkerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin-entry-boss'
+    | '/app'
+    | '/menu'
+    | '/staff-entry-worker'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/admin-entry-boss' | '/app' | '/menu' | '/staff-entry-worker'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin-entry-boss'
+    | '/app'
+    | '/menu'
+    | '/staff-entry-worker'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminEntryBossRoute: typeof AdminEntryBossRoute
+  AppRoute: typeof AppRoute
+  MenuRoute: typeof MenuRoute
+  StaffEntryWorkerRoute: typeof StaffEntryWorkerRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/staff-entry-worker': {
+      id: '/staff-entry-worker'
+      path: '/staff-entry-worker'
+      fullPath: '/staff-entry-worker'
+      preLoaderRoute: typeof StaffEntryWorkerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu': {
+      id: '/menu'
+      path: '/menu'
+      fullPath: '/menu'
+      preLoaderRoute: typeof MenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-entry-boss': {
+      id: '/admin-entry-boss'
+      path: '/admin-entry-boss'
+      fullPath: '/admin-entry-boss'
+      preLoaderRoute: typeof AdminEntryBossRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,7 +132,21 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminEntryBossRoute: AdminEntryBossRoute,
+  AppRoute: AppRoute,
+  MenuRoute: MenuRoute,
+  StaffEntryWorkerRoute: StaffEntryWorkerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
